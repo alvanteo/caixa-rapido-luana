@@ -53,6 +53,18 @@ function seed(today=todayISO()){const ym=today.slice(0,7),d=n=>`${ym}-${pad(n)}`
  const t=(type,cents,date,desc,cat,x={})=>({id:newId(),type,cents,date,desc,cat,st:'real',undone:false,sync:'local',...x});
  return{txs:[t('in',200000,d(1),'Recebimento de projeto','Recebimentos'),t('out',10000,d(2),'Mercado do mês','Mercado'),t('out',5000,d(5),'Feira','Mercado'),t('out',5000,d(6),'Salão','Beleza'),t('out',4000,d(7),'Cinema','Lazer',{undone:true})],
   recs:[{id:'r1',type:'out',cents:30000,desc:'Plano de saúde',cat:'Saúde',day:31,active:true}],budgets:{Mercado:18000,Beleza:10000,Lazer:15000}}}
+/* Demonstração com histórico: ano anterior + meses passados, para mostrar a visão anual. */
+function seedYear(today=todayISO()){const base=seed(today),[Y,M]=today.slice(0,7).split('-').map(Number),day=+today.slice(8,10);let k=7;const rnd=(a,b)=>{k=(k*9301+49297)%233280;return a+Math.round((b-a)*k/233280)};
+ const t=(type,cents,date,desc,cat)=>({id:newId(),type,cents,date,desc,cat,st:'real',undone:false,sync:'local'}),out=[];
+ for(let i=14;i>=0;i--){let m=M-i,y=Y;while(m<1){m+=12;y--}const ym=y+'-'+pad(m),cur=i===0,ok=d=>!cur||d<day,D=d=>ym+'-'+pad(d);
+  for(const d of [3,10,17,24])if(ok(d))out.push(t('out',rnd(55,95)*100,D(d),'Gasolina','Transporte'));
+  if(cur)continue;
+  out.push(t('in',rnd(240,260)*1000,D(5),'Salário','Salário'));
+  out.push(t('out',rnd(380,520)*100,D(8),'Mercado do mês','Mercado'),t('out',rnd(90,160)*100,D(21),'Feira','Mercado'));
+  out.push(t('out',rnd(60,120)*100,D(14),'Salão','Beleza'),t('out',9990,D(10),'Internet','Moradia'));
+  if(m%2===0)out.push(t('out',rnd(35,70)*100,D(19),'Lanche no ifood','Alimentação'));
+  if(m%3===0)out.push(t('out',rnd(40,90)*100,D(26),'Cinema','Lazer'))}
+ base.txs.push(...out);return base}
 /* Visão anual: só lançamentos realizados e não desfeitos. */
 function yearSummary(txs,year){const y=String(year),months=Array.from({length:12},()=>({inc:0,out:0})),cats={};let inc=0,out=0;
  for(const t of txs){if(t.undone||t.st!=='real'||!t.date.startsWith(y+'-'))continue;const m=+t.date.slice(5,7)-1;if(t.type==='in'){months[m].inc+=t.cents;inc+=t.cents}else{months[m].out+=t.cents;out+=t.cents;cats[t.cat]=(cats[t.cat]||0)+t.cents}}
@@ -61,4 +73,4 @@ function yearSearch(txs,year,q){const y=String(year),n=norm(q);if(!n)return null
  for(const t of txs){if(t.undone||t.st!=='real'||t.type!=='out'||!t.date.startsWith(y+'-'))continue;if(!(' '+norm(t.desc)+' '+norm(t.cat)+' ').includes(n))continue;months[+t.date.slice(5,7)-1]+=t.cents;total+=t.cents;items.push(t)}
  items.sort((a,b)=>a.date<b.date?1:-1);return{total,count:items.length,months,items}}
 function monthsElapsed(year,today){const y=+String(today).slice(0,4);return +year<y?12:+year>y?0:+String(today).slice(5,7)}
-if(typeof module!=='undefined')module.exports={yearSummary,yearSearch,monthsElapsed,brl,norm,parseEntry,moneyOf,catFor,totals,byCat,pct,budgetLevel,ensureForecasts,weekly,toCSV,seed,clampDay,CATS,addDays,cell};
+if(typeof module!=='undefined')module.exports={seedYear,yearSummary,yearSearch,monthsElapsed,brl,norm,parseEntry,moneyOf,catFor,totals,byCat,pct,budgetLevel,ensureForecasts,weekly,toCSV,seed,clampDay,CATS,addDays,cell};
