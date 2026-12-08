@@ -2,3 +2,8 @@ node_modules/
 dist/
 .vercel/
 *.log
+tutor/*/audio/
+tutor/*/clips/
+tutor/*/out/
+tutor/*/qa/
+tutor/*/descoberta/

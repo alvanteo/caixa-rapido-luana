@@ -1,0 +1,1023 @@
+{
+  "titulo": "Caixa Rápido da Luana",
+  "subtitulo": "Seu dinheiro, com clareza · como usar",
+  "cenas": [
+    {
+      "id": "c01_abertura",
+      "tela": "/#painel",
+      "pronto_quando": {
+        "texto": "Olá, Luana",
+        "papel": "heading"
+      },
+      "fala": "Oi, Luana! Esse é o seu Caixa Rápido, um app feito especialmente pra você cuidar do seu dinheiro de um jeito simples. Neste vídeo eu te mostro cada parte, com calma. Ah, aqui no vídeo eu uso dados de exemplo, então não liga pra esses números.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "apontar",
+          "alvo": {
+            "texto": "Olá, Luana",
+            "papel": "heading"
+          },
+          "segundos": 1.2
+        },
+        {
+          "quando": "cuidar do seu dinheiro",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Seu dinheiro, com clareza."
+          },
+          "segundos": 2.5
+        },
+        {
+          "quando": "dados de exemplo",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Demonstração — dados fictícios"
+          },
+          "segundos": 3.5
+        }
+      ]
+    },
+    {
+      "id": "c02_menu",
+      "fala": "Lá embaixo fica o menu. Painel é a tela inicial. Ano mostra o seu ano inteiro. Histórico tem todos os lançamentos. Em Categorias você coloca limites de gasto. Contas são as suas contas fixas. Resumo fecha o mês. E em Ajustes fica a sua conta Google.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "destacar",
+          "alvo": {
+            "seletor": "nav.tabs"
+          },
+          "segundos": 2.2
+        },
+        {
+          "quando": "Painel é",
+          "fazer": "apontar",
+          "alvo": {
+            "papel": "link",
+            "texto": "Painel",
+            "exato": true
+          }
+        },
+        {
+          "quando": "Ano mostra",
+          "fazer": "apontar",
+          "alvo": {
+            "papel": "link",
+            "texto": "Ano",
+            "exato": true
+          }
+        },
+        {
+          "quando": "Histórico tem",
+          "fazer": "apontar",
+          "alvo": {
+            "papel": "link",
+            "texto": "Histórico",
+            "exato": true
+          }
+        },
+        {
+          "quando": "Em Categorias",
+          "fazer": "apontar",
+          "alvo": {
+            "papel": "link",
+            "texto": "Categorias",
+            "exato": true
+          }
+        },
+        {
+          "quando": "Contas são",
+          "fazer": "apontar",
+          "alvo": {
+            "papel": "link",
+            "texto": "Contas",
+            "exato": true
+          }
+        },
+        {
+          "quando": "Resumo fecha",
+          "fazer": "apontar",
+          "alvo": {
+            "papel": "link",
+            "texto": "Resumo",
+            "exato": true
+          }
+        },
+        {
+          "quando": "E em Ajustes",
+          "fazer": "apontar",
+          "alvo": {
+            "papel": "link",
+            "texto": "Ajustes",
+            "exato": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c03_lancamento_rapido",
+      "tela": "/#painel",
+      "pronto_quando": {
+        "texto": "Olá, Luana",
+        "papel": "heading"
+      },
+      "fala": "O jeito mais rápido de anotar um gasto é escrever uma linha aqui em cima. Por exemplo: gasolina, cinquenta, crédito. Toque em Lançar. Pronto! O app entendeu o valor, a categoria Transporte e que foi no crédito. Se você não escrever como pagou, é só tocar aqui embaixo: Pix, Débito, Crédito ou Dinheiro.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "apontar",
+          "alvo": {
+            "rotulo": "Lançamento rápido"
+          }
+        },
+        {
+          "quando": "Por exemplo",
+          "fazer": "pesquisar",
+          "campo": {
+            "rotulo": "Lançamento rápido"
+          },
+          "termo": "gasolina 50 crédito",
+          "atraso": 110
+        },
+        {
+          "quando": "Toque em Lançar",
+          "fazer": "clicar",
+          "alvo": {
+            "papel": "button",
+            "texto": "Lançar",
+            "exato": true
+          }
+        },
+        {
+          "quando": "Pronto!",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Lançado"
+          },
+          "card": true,
+          "segundos": 4.5
+        },
+        {
+          "quando": "é só tocar aqui embaixo",
+          "fazer": "percorrer",
+          "itens": [
+            {
+              "papel": "button",
+              "texto": "Pix",
+              "exato": true
+            },
+            {
+              "papel": "button",
+              "texto": "Débito",
+              "exato": true
+            },
+            {
+              "papel": "button",
+              "texto": "Crédito",
+              "exato": true
+            },
+            {
+              "papel": "button",
+              "texto": "Dinheiro",
+              "exato": true
+            }
+          ],
+          "segundos": 0.7,
+          "pausa": 0.35
+        }
+      ]
+    },
+    {
+      "id": "c04_entradas",
+      "fala": "Quando entrar dinheiro, coloque um sinal de mais na frente. Mais freela, trezentos, vira uma entrada de Freelance, a sua renda extra. E se você escrever salário, vai para Salário, que é o seu trabalho fixo.",
+      "passos": [
+        {
+          "quando": "coloque um sinal",
+          "fazer": "pesquisar",
+          "campo": {
+            "rotulo": "Lançamento rápido"
+          },
+          "termo": "+ freela 300",
+          "atraso": 120
+        },
+        {
+          "quando": "vira uma entrada",
+          "fazer": "clicar",
+          "alvo": {
+            "papel": "button",
+            "texto": "Lançar",
+            "exato": true
+          }
+        },
+        {
+          "quando": "a sua renda extra",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Lançado"
+          },
+          "card": true,
+          "segundos": 3.5
+        }
+      ]
+    },
+    {
+      "id": "c05_formulario",
+      "fala": "Se preferir, toque em Usar formulário. Primeiro você escolhe se gastou ou recebeu. Depois, quanto foi e com o quê. Repara que a categoria aparece sozinha. Logo abaixo, escolha como pagou. Em Quando, tem atalhos para hoje e ontem. Toque em Salvar, e está anotado.",
+      "passos": [
+        {
+          "quando": "toque em Usar formulário",
+          "fazer": "clicar",
+          "alvo": {
+            "papel": "button",
+            "texto": "Usar formulário"
+          }
+        },
+        {
+          "quando": "se gastou ou recebeu",
+          "fazer": "destacar",
+          "alvo": {
+            "seletor": "#txf .segs"
+          },
+          "segundos": 2.5
+        },
+        {
+          "quando": "quanto foi e com o quê",
+          "fazer": "preencher_formulario",
+          "campos": {
+            "Quanto? (R$)": "38,90",
+            "Com o quê?": "Farmácia"
+          }
+        },
+        {
+          "quando": "a categoria aparece sozinha",
+          "fazer": "destacar",
+          "alvo": {
+            "rotulo": "Categoria"
+          },
+          "segundos": 2.5
+        },
+        {
+          "quando": "escolha como pagou",
+          "fazer": "clicar",
+          "alvo": {
+            "texto": "Débito",
+            "contexto": "Novo lançamento"
+          }
+        },
+        {
+          "quando": "atalhos para hoje e ontem",
+          "fazer": "clicar",
+          "alvo": {
+            "papel": "button",
+            "texto": "Ontem"
+          }
+        },
+        {
+          "quando": "Toque em Salvar",
+          "fazer": "clicar",
+          "alvo": {
+            "papel": "button",
+            "texto": "Salvar",
+            "exato": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06_painel_cartoes",
+      "tela": "/#painel",
+      "pronto_quando": {
+        "texto": "Olá, Luana",
+        "papel": "heading"
+      },
+      "fala": "Agora, os cartões do Painel. Sobrou no mês é o que entrou menos o que saiu. Entrou e Saiu mostram o que já aconteceu. E Contas a pagar são as contas fixas que ainda vão vencer. Elas só entram na conta quando você confirmar o pagamento.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "rolar_ate",
+          "alvo": {
+            "texto": "Sobrou no mês"
+          },
+          "deslocamento": 160
+        },
+        {
+          "quando": "Sobrou no mês é",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Sobrou no mês"
+          },
+          "card": true,
+          "segundos": 3
+        },
+        {
+          "quando": "Entrou e",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Entrou",
+            "exato": true
+          },
+          "card": true,
+          "segundos": 1.6
+        },
+        {
+          "quando": "Saiu mostram",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Saiu",
+            "exato": true
+          },
+          "card": true,
+          "segundos": 1.8
+        },
+        {
+          "quando": "E Contas a pagar",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Contas a pagar"
+          },
+          "card": true,
+          "segundos": 4.5
+        }
+      ]
+    },
+    {
+      "id": "c07_painel_graficos",
+      "fala": "Mais embaixo, Como foi o mês mostra o que entrou e saiu em cada semana. Para onde foi o dinheiro divide seus gastos por categoria. Em Limites do mês você acompanha quanto já usou de cada limite. E no fim, os seus últimos lançamentos.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "rolar_ate",
+          "alvo": {
+            "texto": "Como foi o mês",
+            "papel": "heading"
+          },
+          "deslocamento": 90
+        },
+        {
+          "quando": "Como foi o mês mostra",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Como foi o mês",
+            "papel": "heading"
+          },
+          "card": true,
+          "segundos": 3
+        },
+        {
+          "quando": "Para onde foi",
+          "fazer": "rolar_ate",
+          "alvo": {
+            "texto": "Para onde foi o dinheiro"
+          },
+          "deslocamento": 90
+        },
+        {
+          "quando": "divide seus gastos",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Para onde foi o dinheiro"
+          },
+          "card": true,
+          "segundos": 2.5
+        },
+        {
+          "quando": "Em Limites do mês",
+          "fazer": "rolar_ate",
+          "alvo": {
+            "texto": "Limites do mês"
+          },
+          "deslocamento": 90
+        },
+        {
+          "quando": "quanto já usou",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Limites do mês"
+          },
+          "card": true,
+          "segundos": 2.5
+        },
+        {
+          "quando": "E no fim",
+          "fazer": "rolar_ate",
+          "alvo": {
+            "texto": "Últimos lançamentos"
+          },
+          "deslocamento": 90
+        },
+        {
+          "quando": "os seus últimos",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Últimos lançamentos"
+          },
+          "card": true,
+          "segundos": 2.5
+        }
+      ]
+    },
+    {
+      "id": "c08_meu_ano",
+      "tela": "/#ano",
+      "pronto_quando": {
+        "texto": "Meu ano",
+        "papel": "heading"
+      },
+      "fala": "Agora, a tela que mostra o seu ano inteiro: Meu ano. Logo de cara você vê quanto gastou no ano, quanto recebeu, e a média de gasto por mês.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "apontar",
+          "alvo": {
+            "texto": "Meu ano",
+            "papel": "heading"
+          },
+          "segundos": 1
+        },
+        {
+          "quando": "quanto gastou no ano",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Gastei em"
+          },
+          "card": true,
+          "segundos": 2
+        },
+        {
+          "quando": "quanto recebeu",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Recebi em"
+          },
+          "card": true,
+          "segundos": 2
+        },
+        {
+          "quando": "a média de gasto",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Média de gasto por mês"
+          },
+          "card": true,
+          "segundos": 2.5
+        }
+      ]
+    },
+    {
+      "id": "c09_busca_gasolina",
+      "fala": "Quer saber quanto foi de gasolina no ano todo? Digite gasolina aqui. Olha só: o total do ano, quantas vezes você abasteceu, e a média por mês. E o gráfico mostra a gasolina de cada mês em roxo forte.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "rolar_ate",
+          "alvo": {
+            "texto": "Procure um gasto"
+          },
+          "deslocamento": 80
+        },
+        {
+          "quando": "Digite gasolina",
+          "fazer": "pesquisar",
+          "campo": {
+            "placeholder": "Ex.: gasolina"
+          },
+          "termo": "gasolina",
+          "atraso": 120
+        },
+        {
+          "quando": "o total do ano",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Total no ano"
+          },
+          "segundos": 1.8
+        },
+        {
+          "quando": "quantas vezes",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Vezes",
+            "exato": true
+          },
+          "segundos": 1.8
+        },
+        {
+          "quando": "e a média por mês",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Média por mês",
+            "exato": true
+          },
+          "segundos": 1.8
+        },
+        {
+          "quando": "E o gráfico",
+          "fazer": "rolar_ate",
+          "alvo": {
+            "seletor": "#yres svg"
+          },
+          "deslocamento": 160
+        },
+        {
+          "quando": "de cada mês",
+          "fazer": "destacar",
+          "alvo": {
+            "seletor": "#yres svg"
+          },
+          "segundos": 3
+        }
+      ]
+    },
+    {
+      "id": "c10_busca_credito",
+      "fala": "Funciona com a forma de pagamento também. Digite crédito, e você vê tudo o que passou no cartão de crédito no ano.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "rolar_ate",
+          "alvo": {
+            "texto": "Procure um gasto"
+          },
+          "deslocamento": 80
+        },
+        {
+          "quando": "Digite crédito",
+          "fazer": "pesquisar",
+          "campo": {
+            "placeholder": "Ex.: gasolina"
+          },
+          "termo": "crédito",
+          "atraso": 120
+        },
+        {
+          "quando": "tudo o que passou",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Total no ano"
+          },
+          "segundos": 3
+        }
+      ]
+    },
+    {
+      "id": "c11_ano_categorias",
+      "tela": "/#ano",
+      "pronto_quando": {
+        "texto": "Meu ano",
+        "papel": "heading"
+      },
+      "fala": "Sem buscar nada, mais embaixo aparecem os gastos mês a mês, e o total de cada categoria no ano. Tocando numa categoria, como Transporte, você vê os detalhes dela.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "rolar_ate",
+          "alvo": {
+            "texto": "Gastos mês a mês"
+          },
+          "deslocamento": 90
+        },
+        {
+          "quando": "os gastos mês a mês",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Gastos mês a mês"
+          },
+          "card": true,
+          "segundos": 2.5
+        },
+        {
+          "quando": "o total de cada categoria",
+          "fazer": "rolar_ate",
+          "alvo": {
+            "texto": "Por categoria no ano"
+          },
+          "deslocamento": 90
+        },
+        {
+          "quando": "no ano.",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Por categoria no ano"
+          },
+          "card": true,
+          "segundos": 2.2
+        },
+        {
+          "quando": "como Transporte",
+          "fazer": "clicar",
+          "alvo": {
+            "papel": "button",
+            "texto": "Ver Transporte no ano"
+          }
+        },
+        {
+          "quando": "os detalhes dela",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Total no ano"
+          },
+          "segundos": 2.5
+        }
+      ]
+    },
+    {
+      "id": "c12_ano_pagamento",
+      "tela": "/#ano",
+      "pronto_quando": {
+        "texto": "Meu ano",
+        "papel": "heading"
+      },
+      "fala": "Lá no fim, Como você pagou mostra quanto foi no Pix, no débito, no crédito e em dinheiro. E De onde veio o dinheiro separa o salário, do seu trabalho fixo, do freelance, que é a sua renda extra.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "rolar_ate",
+          "alvo": {
+            "texto": "Como você pagou em"
+          },
+          "deslocamento": 90
+        },
+        {
+          "quando": "Como você pagou mostra",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Como você pagou em"
+          },
+          "card": true,
+          "segundos": 4.5
+        },
+        {
+          "quando": "E De onde veio",
+          "fazer": "rolar_ate",
+          "alvo": {
+            "texto": "De onde veio o dinheiro"
+          },
+          "deslocamento": 160
+        },
+        {
+          "quando": "separa o salário",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "De onde veio o dinheiro"
+          },
+          "card": true,
+          "segundos": 4.5
+        }
+      ]
+    },
+    {
+      "id": "c13_trocar_ano",
+      "tela": "/#ano",
+      "pronto_quando": {
+        "texto": "Meu ano",
+        "papel": "heading"
+      },
+      "fala": "Para ver outro ano, use as setinhas aqui em cima. Voltando para dois mil e vinte e cinco, aparecem os números do ano passado. É só tocar na outra setinha para voltar.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "destacar",
+          "alvo": {
+            "papel": "button",
+            "texto": "Ano anterior"
+          },
+          "segundos": 1.5
+        },
+        {
+          "quando": "Voltando para",
+          "fazer": "clicar",
+          "alvo": {
+            "papel": "button",
+            "texto": "Ano anterior"
+          }
+        },
+        {
+          "quando": "os números do ano passado",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Gastei em 2025"
+          },
+          "card": true,
+          "segundos": 2.5
+        },
+        {
+          "quando": "na outra setinha",
+          "fazer": "clicar",
+          "alvo": {
+            "papel": "button",
+            "texto": "Próximo ano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c14_historico",
+      "tela": "/#historico",
+      "pronto_quando": {
+        "texto": "Histórico",
+        "papel": "heading"
+      },
+      "fala": "No Histórico ficam todos os lançamentos do mês. Dá para buscar, por exemplo, mercado. Em cada lançamento você pode Editar, ou Desfazer, se lançou errado. E fica tranquila: desfazer não apaga. O lançamento fica guardado e você pode restaurar.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "apontar",
+          "alvo": {
+            "texto": "Histórico",
+            "papel": "heading"
+          },
+          "segundos": 1
+        },
+        {
+          "quando": "Dá para buscar",
+          "fazer": "pesquisar",
+          "campo": {
+            "placeholder": "Ex.: mercado, salão"
+          },
+          "termo": "mercado",
+          "atraso": 120
+        },
+        {
+          "quando": "você pode Editar",
+          "fazer": "destacar",
+          "alvo": {
+            "papel": "button",
+            "texto": "Editar",
+            "indice": 0
+          },
+          "segundos": 1.8
+        },
+        {
+          "quando": "ou Desfazer",
+          "fazer": "destacar",
+          "alvo": {
+            "papel": "button",
+            "texto": "Desfazer",
+            "indice": 0
+          },
+          "segundos": 2.5
+        }
+      ]
+    },
+    {
+      "id": "c15_categorias",
+      "tela": "/#categorias",
+      "pronto_quando": {
+        "texto": "Categorias e limites",
+        "papel": "heading"
+      },
+      "fala": "Em Categorias você coloca um limite de gasto para o mês. Por exemplo, cento e oitenta reais de mercado. Quando chegar perto, o app avisa. Se deixar em branco, fica sem limite.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "apontar",
+          "alvo": {
+            "texto": "Categorias e limites",
+            "papel": "heading"
+          },
+          "segundos": 1
+        },
+        {
+          "quando": "Por exemplo",
+          "fazer": "destacar",
+          "alvo": {
+            "rotulo": "Limite de Mercado"
+          },
+          "segundos": 3
+        },
+        {
+          "quando": "o app avisa",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Atenção",
+            "exato": true
+          },
+          "segundos": 2.5
+        },
+        {
+          "quando": "Se deixar em branco",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Sem limite",
+            "exato": true,
+            "indice": 0
+          },
+          "segundos": 2.5
+        }
+      ]
+    },
+    {
+      "id": "c16_contas_fixas",
+      "tela": "/#planejamento",
+      "pronto_quando": {
+        "texto": "Contas fixas",
+        "papel": "heading"
+      },
+      "fala": "Em Contas ficam as contas que se repetem todo mês, como o plano de saúde. O app lembra delas sozinho. No dia em que você pagar, toque em Confirmar. E para cadastrar uma conta nova, é só preencher aqui embaixo.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "apontar",
+          "alvo": {
+            "texto": "Contas fixas",
+            "papel": "heading"
+          },
+          "segundos": 1
+        },
+        {
+          "quando": "como o plano de saúde",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Plano de saúde",
+            "indice": 0
+          },
+          "segundos": 2.5
+        },
+        {
+          "quando": "toque em Confirmar",
+          "fazer": "destacar",
+          "alvo": {
+            "papel": "button",
+            "texto": "Confirmar"
+          },
+          "segundos": 2.5
+        },
+        {
+          "quando": "para cadastrar",
+          "fazer": "rolar_ate",
+          "alvo": {
+            "texto": "Nova conta fixa"
+          },
+          "deslocamento": 90
+        },
+        {
+          "quando": "é só preencher",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Nova conta fixa"
+          },
+          "card": true,
+          "segundos": 3
+        }
+      ]
+    },
+    {
+      "id": "c17_resumo",
+      "tela": "/#relatorios",
+      "pronto_quando": {
+        "texto": "Resumo do mês",
+        "papel": "heading"
+      },
+      "fala": "Em Resumo, você vê o mês fechado: quanto entrou, quanto saiu e quanto sobrou. Também mostra como você pagou. E, se quiser, dá para baixar uma planilha.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "apontar",
+          "alvo": {
+            "texto": "Resumo do mês",
+            "papel": "heading"
+          },
+          "segundos": 1
+        },
+        {
+          "quando": "o mês fechado",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Resumo de"
+          },
+          "card": true,
+          "segundos": 4
+        },
+        {
+          "quando": "Também mostra",
+          "fazer": "rolar_ate",
+          "alvo": {
+            "texto": "Como você pagou",
+            "exato": true
+          },
+          "deslocamento": 90
+        },
+        {
+          "quando": "como você pagou",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Como você pagou",
+            "exato": true
+          },
+          "card": true,
+          "segundos": 2.2
+        },
+        {
+          "quando": "dá para baixar",
+          "fazer": "rolar_ate",
+          "alvo": {
+            "texto": "Baixar planilha"
+          },
+          "deslocamento": 90
+        },
+        {
+          "quando": "uma planilha.",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Baixar planilha"
+          },
+          "card": true,
+          "segundos": 2.5
+        }
+      ]
+    },
+    {
+      "id": "c18_ajustes_google",
+      "tela": "/#ajustes",
+      "pronto_quando": {
+        "texto": "Ajustes e ajuda",
+        "papel": "heading"
+      },
+      "fala": "Por último, os Ajustes. Esse botão é o mais importante: Entrar com Google. Entrando com a sua conta, tudo o que você anota fica salvo numa planilha no seu Google Drive. Assim, se você trocar de celular, nada se perde. E aqui embaixo você também pode baixar uma cópia de segurança.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "apontar",
+          "alvo": {
+            "texto": "Ajustes e ajuda",
+            "papel": "heading"
+          },
+          "segundos": 1
+        },
+        {
+          "quando": "Esse botão",
+          "fazer": "ate_o_disparo",
+          "botao": {
+            "papel": "button",
+            "texto": "Entrar com Google"
+          },
+          "segundos": 4
+        },
+        {
+          "quando": "fica salvo numa planilha",
+          "fazer": "destacar",
+          "alvo": {
+            "texto": "Conta Google",
+            "papel": "heading"
+          },
+          "card": true,
+          "segundos": 4
+        },
+        {
+          "quando": "uma cópia de segurança",
+          "fazer": "destacar",
+          "alvo": {
+            "papel": "button",
+            "texto": "Cópia de segurança e modo demonstração"
+          },
+          "segundos": 3
+        }
+      ]
+    },
+    {
+      "id": "c19_encerramento",
+      "tela": "/#painel",
+      "pronto_quando": {
+        "texto": "Olá, Luana",
+        "papel": "heading"
+      },
+      "fala": "Uma dica: no iPhone, abra o app no Safari, toque em compartilhar e escolha Adicionar à Tela de Início. Ele vira um ícone, igual a um aplicativo. É isso, Luana! Anote seus gastos no dia a dia e, de vez em quando, dá uma olhadinha no Meu ano. Qualquer dúvida ou ideia, é só falar.",
+      "passos": [
+        {
+          "quando": 0.2,
+          "fazer": "apontar",
+          "alvo": {
+            "texto": "Olá, Luana",
+            "papel": "heading"
+          },
+          "segundos": 1
+        },
+        {
+          "quando": "Anote seus gastos",
+          "fazer": "destacar",
+          "alvo": {
+            "rotulo": "Lançamento rápido"
+          },
+          "segundos": 3
+        },
+        {
+          "quando": "no Meu ano",
+          "fazer": "apontar",
+          "alvo": {
+            "papel": "link",
+            "texto": "Ano",
+            "exato": true
+          }
+        },
+        {
+          "quando": "é só falar",
+          "fazer": "mover_para",
+          "x": 540,
+          "y": 400,
+          "segundos": 1
+        }
+      ]
+    }
+  ]
+}

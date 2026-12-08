@@ -1,0 +1,48 @@
+# Vídeo tutorial do Caixa Rápido para a Luana (formato vertical, como no iPhone dela).
+projeto: caixa-rapido-luana-tutorial
+
+sistema:
+  url: http://localhost:5199
+  portas_extras: []
+  rotas: ["/#painel", "/#ano", "/#historico", "/#categorias", "/#planejamento", "/#relatorios", "/#ajustes"]
+  pronto_padrao: null
+
+sessao:
+  tipo: nenhum            # o modo demonstração é preparado por demo/00-dados-demo.js
+
+seguranca:
+  bloquear_escrita: true
+  permitir: []
+  # O app salva só no navegador (modo demonstração). Nunca clicar no que fala com o Google ou mexe em backup.
+  botoes_proibidos: [Entrar com Google, Sair do Google, Sincronizar agora, Restaurar backup, Baixar backup completo, Excluir, Apagar]
+
+privacidade:
+  rotas: []
+  chaves_nome: []
+  mascarar_telefones: false
+  cache_rotas: []
+
+video:
+  largura: 1080
+  altura: 1920
+  escala: 2.7
+  cor_destaque: "#8b3dff"
+  intro:
+    ativa: true
+    titulo: Caixa Rápido da Luana
+    subtitulo: Seu dinheiro, com clareza · como usar
+    logo: marca/logo-caixa-rapido.png
+    cor: "#8b3dff"
+  assinatura:
+    logo: ""
+  cartela: {ativa: true, duracao: 3.4}
+  legendas: arquivo
+
+narracao:
+  provedor: edge
+  voz: pt-BR-FranciscaNeural
+  transcricao: nenhuma
+  grafia_fonetica:
+    Pix: pics
+    freela: frila
+    Freelance: frilâns
