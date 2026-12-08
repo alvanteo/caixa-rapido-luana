@@ -261,8 +261,7 @@
           "quando": "escolha como pagou",
           "fazer": "clicar",
           "alvo": {
-            "texto": "Débito",
-            "contexto": "Novo lançamento"
+            "seletor": "#txf input[value=debito] + span"
           }
         },
         {
@@ -562,7 +561,7 @@
     },
     {
       "id": "c11_ano_categorias",
-      "tela": "/#ano",
+      "tela": "/?r=11#ano",
       "pronto_quando": {
         "texto": "Meu ano",
         "papel": "heading"
@@ -607,8 +606,7 @@
           "quando": "como Transporte",
           "fazer": "clicar",
           "alvo": {
-            "papel": "button",
-            "texto": "Ver Transporte no ano"
+            "seletor": "button[data-yq=\"Transporte\"]"
           }
         },
         {
@@ -623,7 +621,7 @@
     },
     {
       "id": "c12_ano_pagamento",
-      "tela": "/#ano",
+      "tela": "/?r=12#ano",
       "pronto_quando": {
         "texto": "Meu ano",
         "papel": "heading"
@@ -668,7 +666,7 @@
     },
     {
       "id": "c13_trocar_ano",
-      "tela": "/#ano",
+      "tela": "/?r=13#ano",
       "pronto_quando": {
         "texto": "Meu ano",
         "papel": "heading"

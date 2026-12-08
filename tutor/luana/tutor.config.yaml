@@ -41,7 +41,7 @@ video:
 narracao:
   provedor: edge
   voz: pt-BR-FranciscaNeural
-  transcricao: nenhuma
+  transcricao: auto
   grafia_fonetica:
     Pix: pics
     freela: frila
