@@ -53,4 +53,12 @@ function seed(today=todayISO()){const ym=today.slice(0,7),d=n=>`${ym}-${pad(n)}`
  const t=(type,cents,date,desc,cat,x={})=>({id:newId(),type,cents,date,desc,cat,st:'real',undone:false,sync:'local',...x});
  return{txs:[t('in',200000,d(1),'Recebimento de projeto','Recebimentos'),t('out',10000,d(2),'Mercado do mês','Mercado'),t('out',5000,d(5),'Feira','Mercado'),t('out',5000,d(6),'Salão','Beleza'),t('out',4000,d(7),'Cinema','Lazer',{undone:true})],
   recs:[{id:'r1',type:'out',cents:30000,desc:'Plano de saúde',cat:'Saúde',day:31,active:true}],budgets:{Mercado:18000,Beleza:10000,Lazer:15000}}}
-if(typeof module!=='undefined')module.exports={brl,norm,parseEntry,moneyOf,catFor,totals,byCat,pct,budgetLevel,ensureForecasts,weekly,toCSV,seed,clampDay,CATS,addDays,cell};
+/* Visão anual: só lançamentos realizados e não desfeitos. */
+function yearSummary(txs,year){const y=String(year),months=Array.from({length:12},()=>({inc:0,out:0})),cats={};let inc=0,out=0;
+ for(const t of txs){if(t.undone||t.st!=='real'||!t.date.startsWith(y+'-'))continue;const m=+t.date.slice(5,7)-1;if(t.type==='in'){months[m].inc+=t.cents;inc+=t.cents}else{months[m].out+=t.cents;out+=t.cents;cats[t.cat]=(cats[t.cat]||0)+t.cents}}
+ return{months,inc,out,cats}}
+function yearSearch(txs,year,q){const y=String(year),n=norm(q);if(!n)return null;const months=Array(12).fill(0);let total=0;const items=[];
+ for(const t of txs){if(t.undone||t.st!=='real'||t.type!=='out'||!t.date.startsWith(y+'-'))continue;if(!(' '+norm(t.desc)+' '+norm(t.cat)+' ').includes(n))continue;months[+t.date.slice(5,7)-1]+=t.cents;total+=t.cents;items.push(t)}
+ items.sort((a,b)=>a.date<b.date?1:-1);return{total,count:items.length,months,items}}
+function monthsElapsed(year,today){const y=+String(today).slice(0,4);return +year<y?12:+year>y?0:+String(today).slice(5,7)}
+if(typeof module!=='undefined')module.exports={yearSummary,yearSearch,monthsElapsed,brl,norm,parseEntry,moneyOf,catFor,totals,byCat,pct,budgetLevel,ensureForecasts,weekly,toCSV,seed,clampDay,CATS,addDays,cell};
