@@ -25,7 +25,7 @@ privacidade:
 video:
   largura: 1080
   altura: 1920
-  escala: 2.7
+  escala: 2.0
   cor_destaque: "#8b3dff"
   intro:
     ativa: true

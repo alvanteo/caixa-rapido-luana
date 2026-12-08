@@ -128,14 +128,14 @@
           "quando": 0.2,
           "fazer": "apontar",
           "alvo": {
-            "rotulo": "Lançamento rápido"
+            "seletor": "#cap"
           }
         },
         {
           "quando": "Por exemplo",
           "fazer": "pesquisar",
           "campo": {
-            "rotulo": "Lançamento rápido"
+            "seletor": "#cap"
           },
           "termo": "gasolina 50 crédito",
           "atraso": 110
@@ -196,7 +196,7 @@
           "quando": "coloque um sinal",
           "fazer": "pesquisar",
           "campo": {
-            "rotulo": "Lançamento rápido"
+            "seletor": "#cap"
           },
           "termo": "+ freela 300",
           "atraso": 120
@@ -997,7 +997,7 @@
           "quando": "Anote seus gastos",
           "fazer": "destacar",
           "alvo": {
-            "rotulo": "Lançamento rápido"
+            "seletor": "#cap"
           },
           "segundos": 3
         },
