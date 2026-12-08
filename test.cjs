@@ -2,7 +2,7 @@ const D=require('./src/domain.js');const a=require('assert');const T='2026-11-10
 const P=s=>D.parseEntry(s,T);
 let r=P('salão 50');ok(r.ok&&r.type==='out'&&r.cents===5000&&r.cat==='Beleza','salao');
 r=P('gasolina moto 20,50');ok(r.type==='out'&&r.cents===2050&&r.cat==='Transporte','gasolina');
-r=P('+ venda tênis 150');ok(r.type==='in'&&r.cents===15000&&r.cat==='Vendas','venda');
+r=P('+ venda tênis 150');ok(r.type==='in'&&r.cents===15000&&r.cat==='Freelance','venda vira freelance');
 r=P('recebi 200 do João');ok(r.type==='in'&&r.cents===20000,'recebi');
 r=P('mercado 87,90 ontem');ok(r.date==='2026-11-09'&&r.cents===8790&&r.cat==='Mercado','ontem');
 r=P('rolê 45 05/11');ok(r.date==='2026-11-05'&&r.cents===4500&&r.cat==='Lazer','data');
