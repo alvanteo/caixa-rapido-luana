@@ -1,0 +1,8 @@
+(function(factory){if(typeof module!=='undefined')module.exports=factory(require('./core.js'));else window.CRHistory=factory(window.CR);})(function(CR){
+'use strict';
+function pack(s,base,id,time){CR.validate(s);const raw=JSON.stringify(s);if(raw.length>600000)throw Error('Base grande demais para esta versão. Baixe backup antes de continuar.');const chunks=raw.match(/[\s\S]{1,28000}/g)||[];return[id,base||'root',time,String(chunks.length),...chunks];}
+function read(rows){let revision='',state={txs:[],recs:[],budgets:{},budgetMonths:{},customRules:[],alerts:{},investments:[]};const ids=new Map(),children=new Map();
+for(let r of rows){if(r[0]===''&&r[1]===''&&r[2]&&Number.isInteger(Number(r[5])))r=r.slice(2);if(r[0]==='revisao'||!r.length)continue;let[id,base,time,count]=r;const n=Number(count);if(!id||!Number.isInteger(n)||n<1||n>24||r.length<4+n)throw Error('Histórico inválido. Não será sobrescrito.');base=base==='root'?'':base;const signature=JSON.stringify(r);if(ids.has(id)){if(ids.get(id).signature!==signature)throw Error('Revisão duplicada inválida.');continue;}if(children.has(base))throw Error('Conflito entre aparelhos: histórico preservado. Baixe backup e revise antes de sincronizar.');const node={id,base,state:CR.validate(JSON.parse(r.slice(4,4+n).join(''))),signature};ids.set(id,node);children.set(base,node);}
+let count=0;while(children.has(revision)){const node=children.get(revision);state=node.state;revision=node.id;if(++count>ids.size)throw Error('Histórico inválido: ciclo de revisões.');}if(count!==ids.size)throw Error('Conflito: faltam revisões do histórico.');return{revision,state};}
+
+return{pack,read};});

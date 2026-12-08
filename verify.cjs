@@ -1,0 +1,3 @@
+require('./test.cjs');
+require('./tests/core.cjs');require('./tests/storage.cjs');
+require('./tests/google-client.cjs');require('./tests/google-history.cjs');
