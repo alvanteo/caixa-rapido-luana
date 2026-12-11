@@ -1,6 +1,6 @@
 # Meu Ritmo — Luana
 
-Controle financeiro e de treinos da Luana, com o visual aprovado (claro, roxo). Feito por ALVANTEO.
+Controle financeiro e de treinos da Luana, com o visual aprovado (lavanda e vinho). Feito por ALVANTEO.
 
 - **Dinheiro:** lançamento em uma linha (“açaí 22 pix”, “+ cerveja 300”) com os grupos e itens da planilha dela. O app aprende com as correções; o que ele não reconhece vai para “Para organizar”.
 - **Planilha antiga:** a tela “Importar planilha” lê .xlsx ou .csv no próprio aparelho, acha as colunas sozinha e mostra uma prévia antes de importar. Cada importação pode ser desfeita.
