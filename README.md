@@ -1,4 +1,4 @@
-# Caixa Rápido — Luana
+# Meu Ritmo — Luana
 
 Controle financeiro e de treinos da Luana, com o visual aprovado (claro, roxo). Feito por ALVANTEO.
 
