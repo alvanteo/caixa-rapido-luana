@@ -1,7 +1,7 @@
 const a=require('node:assert/strict'),CR=require('../shared/core.js'),D=require('../src/domain.js');
 a.equal(CR.payOf('mercado 80 crédito'),'credito');a.equal(CR.payOf('mercado 80 no cartão'),'credito');a.equal(CR.payOf('farmácia 30 débito'),'debito');
 a.equal(CR.payOf('salão 50 pix'),'pix');a.equal(CR.payOf('feira 20 dinheiro'),'dinheiro');a.equal(CR.payOf('mercado 80'),'');
-a.equal(D.catFor('salário','in'),'Salário');a.equal(D.catFor('freela logo','in'),'Freelance');a.equal(D.catFor('qualquer coisa','in'),'Freelance');
+a.equal(D.catFor('salário','in'),'Salário');a.equal(D.catFor('freela logo','in'),'Renda extra');a.equal(D.catFor('qualquer coisa','in'),'Para organizar');
 a.equal(CR.category('salário de dezembro','in'),'Salário');a.equal(CR.category('job site','in'),'Freelance');a.equal(CR.category('xyz','in'),'Freelance');a.equal(CR.category('xyz','out'),'Sem categoria');
 const base={txs:[{id:'a1',type:'out',cents:100,date:'2026-12-01',desc:'x',cat:'Mercado',st:'real',undone:false,pay:'pix'}],recs:[],budgets:{}};
 CR.validate(base);a.throws(()=>CR.validate({...base,txs:[{...base.txs[0],pay:'boleto'}]}));

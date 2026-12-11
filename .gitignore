@@ -7,3 +7,10 @@ tutor/*/clips/
 tutor/*/out/
 tutor/*/qa/
 tutor/*/descoberta/
+# material pessoal da cliente e propostas: ficam só neste computador
+proposta/
+*.xlsx
+!tests/fixtures/*.xlsx
+*.jpeg
+*.jpg
+.claude/

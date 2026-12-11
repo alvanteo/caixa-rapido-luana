@@ -1,3 +1,3 @@
 // Configuração Google da instalação da Luana. O Client ID é público; não coloque client secret nem tokens aqui.
-// allowedEmail: Gmail da Luana (somente essa conta pode entrar e salvar).
-window.CRGoogleConfig={clientId:"43321267901-86u6ho16jnv53e03rc2bkuugrtbp8s2m.apps.googleusercontent.com",allowedEmail:"LUANA_GMAIL_PENDENTE@gmail.com",sheetTitle:"Caixa Rápido — Luana",appKey:"luana-v1"};
+// allowedEmailHash: SHA-256 do Gmail da Luana em minúsculas. Só essa conta entra; o e-mail não fica exposto no site público.
+window.CRGoogleConfig={clientId:"43321267901-86u6ho16jnv53e03rc2bkuugrtbp8s2m.apps.googleusercontent.com",allowedEmailHash:"e428731b6664eac633b5406cbad7020f8556184b0ff4312774fdfee4d89f6ff4",sheetTitle:"Caixa Rápido — Luana",appKey:"luana-v1"};
