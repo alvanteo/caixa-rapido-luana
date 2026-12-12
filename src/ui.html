@@ -247,7 +247,8 @@ body.lgon{overflow:hidden}
 .mrow{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;min-height:38px}.tdesk{display:flex;align-items:center;gap:10px;margin-left:14px}
 @media(max-width:760px){.tdesk{display:none}.mrow.nomonth{display:none}}
 @property --bg{syntax:"<color>";inherits:true;initial-value:transparent}@property --side{syntax:"<color>";inherits:true;initial-value:transparent}@property --card{syntax:"<color>";inherits:true;initial-value:transparent}@property --ink{syntax:"<color>";inherits:true;initial-value:transparent}@property --mut{syntax:"<color>";inherits:true;initial-value:transparent}@property --line{syntax:"<color>";inherits:true;initial-value:transparent}@property --money{syntax:"<color>";inherits:true;initial-value:transparent}@property --money-t{syntax:"<color>";inherits:true;initial-value:transparent}@property --fit{syntax:"<color>";inherits:true;initial-value:transparent}@property --fit-t{syntax:"<color>";inherits:true;initial-value:transparent}@property --fit-m{syntax:"<color>";inherits:true;initial-value:transparent}@property --soft{syntax:"<color>";inherits:true;initial-value:transparent}@property --gr{syntax:"<color>";inherits:true;initial-value:transparent}@property --dim{syntax:"<color>";inherits:true;initial-value:transparent}@property --danger{syntax:"<color>";inherits:true;initial-value:transparent}@property --sh{syntax:"<color>";inherits:true;initial-value:transparent}@property --pu{syntax:"<color>";inherits:true;initial-value:transparent}@property --pf{syntax:"<color>";inherits:true;initial-value:transparent}@property --acc{syntax:"<color>";inherits:true;initial-value:transparent}@property --tint{syntax:"<color>";inherits:true;initial-value:transparent}
-html.tt body,html.tt .card,html.tt .side,html.tt .tabs{transition:none!important}
+html.tt body,html.tt .card,html.tt .side,html.tt .tabs,html.vt,html.vt body,html.vt .card,html.vt .side,html.vt .tabs{transition:none!important}
+html.vt::view-transition-old(root),html.vt::view-transition-new(root){animation-duration:.75s;animation-timing-function:ease-in-out}
 html.tt{transition:--bg .8s ease-in-out,--side .8s ease-in-out,--card .8s ease-in-out,--ink .8s ease-in-out,--mut .8s ease-in-out,--line .8s ease-in-out,--money .8s ease-in-out,--money-t .8s ease-in-out,--fit .8s ease-in-out,--fit-t .8s ease-in-out,--fit-m .8s ease-in-out,--soft .8s ease-in-out,--gr .8s ease-in-out,--dim .8s ease-in-out,--danger .8s ease-in-out,--sh .8s ease-in-out,--pu .8s ease-in-out,--pf .8s ease-in-out,--acc .8s ease-in-out,--tint .8s ease-in-out}
 .sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0}
 .sky.set{background:linear-gradient(to top,rgba(255,146,84,.62),rgba(222,98,124,.42) 42%,rgba(62,30,70,.5))}
@@ -269,11 +270,15 @@ initV2(S);
 const catsOf=ty=>ty==='out'?[...groups('out'),ORG]:[...groups('in'),ORG];
 const TKEY='meu-ritmo-tema',themeOf=()=>{try{return localStorage.getItem(TKEY)||'auto'}catch(e){return 'auto'}};const darkMQ=matchMedia('(prefers-color-scheme: dark)');
 function applyTheme(){const t=themeOf(),d=t==='dark'||t==='auto'&&darkMQ.matches;document.documentElement.setAttribute('data-mode',d?'dark':'light');document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.removeAttribute('media');m.content=d?'#17141b':'#f6f3f8'})}
-function skyTurn(toDark,swap){const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(calm||!document.body.animate){setTimeout(swap,260);return}
-const H=document.documentElement,run=(skyTurn.n=(skyTurn.n||0)+1);document.querySelectorAll('.sky').forEach(x=>x.remove());H.classList.add('tt');
-const k=document.createElement('div');k.className='sky '+(toDark?'set':'rise');k.setAttribute('aria-hidden','true');k.innerHTML='<i></i>';document.body.appendChild(k);
+function skySun(toDark){document.querySelectorAll('.sky').forEach(x=>x.remove());const k=document.createElement('div');k.className='sky '+(toDark?'set':'rise');k.setAttribute('aria-hidden','true');k.innerHTML='<i></i>';document.body.appendChild(k);
 const T=1000,a=k.animate([{opacity:0},{opacity:1,offset:.35},{opacity:1,offset:.55},{opacity:0}],{duration:T,easing:'ease-in-out',fill:'forwards'});
 k.firstChild.animate(toDark?[{transform:'translateY(38vh)'},{transform:'translateY(104vh)'}]:[{transform:'translateY(104vh)'},{transform:'translateY(38vh)'}],{duration:T,easing:toDark?'cubic-bezier(.45,0,.75,1)':'cubic-bezier(.2,.6,.4,1)',fill:'forwards'});
+return [k,a]}
+function skyTurn(toDark,swap){const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(calm||!document.body.animate){setTimeout(swap,260);return}
+const H=document.documentElement,run=(skyTurn.n=(skyTurn.n||0)+1);
+if(document.startViewTransition){H.classList.add('vt');let k;const t=document.startViewTransition(()=>{swap();k=skySun(toDark)});
+ const done=()=>{if(run===skyTurn.n)H.classList.remove('vt')};t.finished.then(done,done);t.updateCallbackDone.then(()=>{k&&k[1].finished.then(()=>k[0].remove(),()=>k[0].remove())},()=>{});return}
+H.classList.add('tt');const [k,a]=skySun(toDark);
 const turn=()=>{if(run===skyTurn.n)applyTheme()};k.animate([{},{}],{duration:150}).finished.then(turn,turn);
 const end=()=>{k.remove();if(run!==skyTurn.n)return;H.classList.remove('tt');swap()};a.finished.then(end,end)}
 darkMQ.addEventListener&&darkMQ.addEventListener('change',()=>{if(themeOf()==='auto'){applyTheme();typeof render==='function'&&render()}});
