@@ -246,10 +246,10 @@ body.lgon{overflow:hidden}
 /* Computador: nuvem do Google e botão de tema no topo, ao lado do mês, como no celular. */
 .mrow{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;min-height:38px}.tdesk{display:flex;align-items:center;gap:10px;margin-left:14px}
 @media(max-width:760px){.tdesk{display:none}.mrow.nomonth{display:none}}
-.sky{position:fixed;inset:0;z-index:300;pointer-events:none;overflow:hidden;opacity:0}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0}
 .sky.set{background:linear-gradient(to top,rgba(255,146,84,.62),rgba(222,98,124,.42) 42%,rgba(62,30,70,.5))}
 .sky.rise{background:linear-gradient(to top,rgba(255,200,140,.62),rgba(246,172,168,.36) 45%,rgba(34,40,86,.5))}
-.sky i{position:absolute;left:50%;top:0;width:36vmin;height:36vmin;margin-left:-18vmin;border-radius:50%;background:radial-gradient(circle,#fff0c4 0 30%,#ffc978 40%,rgba(255,170,96,.5) 54%,rgba(255,150,90,0) 70%)}
+.sky i{position:absolute;left:50%;top:0;width:48vmin;height:48vmin;margin-left:-24vmin;border-radius:50%;background:radial-gradient(circle,#fff0c4 0 30%,#ffc978 40%,rgba(255,170,96,.5) 54%,rgba(255,150,90,0) 70%)}
 </style></head><body><div id="root"></div><dialog id="dlg" aria-labelledby="dt"></dialog><script src="shared/core.js"></script><script src="shared/importar.js"></script><script>window.INSTALLATION_ID="luana";</script><script src="shared/local.js"></script><script src="shared/history.js"></script><script src="shared/google-config.js"></script><script src="https://accounts.google.com/gsi/client" async defer></script><script src="shared/google.js"></script><script>
 //@@DOMAIN@@
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
