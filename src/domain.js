@@ -1,7 +1,7 @@
 if(typeof module!=='undefined')globalThis.CR=require('../shared/core.js');
 /* Domínio financeiro puro: sem DOM, sem rede. Dinheiro sempre em centavos inteiros. */
 const BRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
-const brl=c=>BRL.format(c/100);
+const brl=c=>c<0?'− '+BRL.format(-c/100):BRL.format(c/100);
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 const pad=n=>String(n).padStart(2,'0');
 const todayISO=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'});
